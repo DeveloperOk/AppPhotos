@@ -2,4 +2,11 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+
+    // KSP for Hilt and Room
+    alias(libs.plugins.ksp) apply false
+
+    // Hilt
+    alias(libs.plugins.hilt.android) apply false
+
 }
