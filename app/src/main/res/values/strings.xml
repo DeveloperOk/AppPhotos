@@ -25,5 +25,7 @@
 
     <string name="no_data_to_display">No data to display!</string>
 
+    <string name="photo_detail_screen_app_photo_item_title">"Title: "</string>
+
 
 </resources>

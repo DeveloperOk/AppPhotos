@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,12 +63,14 @@ fun PhotoListScreen(navigateToPhotoDetailScreen: (AppPhotoItem) -> Unit,
 
     val allAppPhotoItems = photoListScreenViewModel.mutableStateAllAppPhotoItems.collectAsStateWithLifecycle()
 
-    LazyRow{
+    LazyRow(modifier = Modifier
+        .fillMaxSize()){
 
         item {
 
-            LazyColumn(modifier = Modifier.padding(2.dp).systemBarsPadding(),
+            LazyColumn(modifier = Modifier.padding(2.dp).fillParentMaxSize().systemBarsPadding(),
                 horizontalAlignment= Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
                 contentPadding = PaddingValues(2.dp)
             ) {
 

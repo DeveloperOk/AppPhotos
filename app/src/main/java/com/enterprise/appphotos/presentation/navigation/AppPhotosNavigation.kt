@@ -6,6 +6,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.enterprise.appphotos.domain.model.PhotoDetailScreenData
+import com.enterprise.appphotos.presentation.view.screen.detail.PhotoDetailScreen
 import com.enterprise.appphotos.presentation.view.screen.list.PhotoListScreen
 import com.enterprise.appphotos.presentation.view.screen.main.MainScreen
 import com.enterprise.appphotos.presentation.view.screen.splash.SplashScreen
@@ -53,7 +55,17 @@ fun AppPhotosNavigation(){
             entry<AppPhotosNavigationScreens.PhotoListScreenRoute> {
                 PhotoListScreen(navigateToPhotoDetailScreen = { appPhotoItem ->
 
+                    backStack.add(AppPhotosNavigationScreens.PhotoDetailScreenRoute(id = appPhotoItem.id))
                 })
+            }
+
+            entry<AppPhotosNavigationScreens.PhotoDetailScreenRoute> { photoDetailScreenRoute ->
+
+                val photoDetailScreenData: PhotoDetailScreenData =
+                    PhotoDetailScreenData(id = photoDetailScreenRoute.id)
+
+                PhotoDetailScreen(photoDetailScreenData = photoDetailScreenData)
+
             }
 
 

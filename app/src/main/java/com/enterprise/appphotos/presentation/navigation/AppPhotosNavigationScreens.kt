@@ -16,4 +16,7 @@ sealed interface AppPhotosNavigationScreens: NavKey {
 
     @Serializable
     object PhotoListScreenRoute : AppPhotosNavigationScreens
+
+    @Serializable
+    data class PhotoDetailScreenRoute(val id: Int) : AppPhotosNavigationScreens
 }
