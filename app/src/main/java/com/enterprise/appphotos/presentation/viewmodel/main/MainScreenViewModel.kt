@@ -3,6 +3,8 @@ package com.enterprise.appphotos.presentation.viewmodel.main
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.enterprise.appphotos.data.localdatasource.database.entity.AppPhotoItem
+import com.enterprise.appphotos.data.localdatasource.database.entity.FavoritePhotoLabel
 import com.enterprise.appphotos.data.repository.PhotoRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +39,24 @@ class MainScreenViewModel @Inject constructor(private val photoRepository: Photo
 
 
                     val appPhotos = photosDataResponse.body()
+
+                    if (appPhotos != null) {
+                        for(appPhoto in appPhotos){
+
+                            val appPhotoItem = AppPhotoItem(id = appPhoto.id,
+                                albumId = appPhoto.albumId, title = appPhoto.title,
+                                url = appPhoto.url, thumbnailUrl = appPhoto.thumbnailUrl,
+                                imageLocalPath = "test"
+                                )
+
+                            photoRepository.addAppPhotoItem(appPhotoItem = appPhotoItem)
+
+                            val favoritePhotoLabel = FavoritePhotoLabel(id = appPhoto.id, favorite = true )
+
+                            photoRepository.addFavoritePhotoLabel(favoritePhotoLabel = favoritePhotoLabel)
+
+                        }
+                    }
 
                     Log.d(
                         "TAG-MainScreenViewModel",

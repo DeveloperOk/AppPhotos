@@ -25,6 +25,9 @@ constraintlayout-compose = "1.1.1"
 # Retrofit
 retrofit = "3.0.0"
 
+# Room components
+room = "2.8.4"
+
 #plugins
 ksp = "2.3.6"
 hilt = "2.61"
@@ -69,6 +72,10 @@ androidx-constraintlayout-compose = { module = "androidx.constraintlayout:constr
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 #Gson
 retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
+
+#Room components
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 
 
 [plugins]

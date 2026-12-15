@@ -1,6 +1,7 @@
 package com.enterprise.appphotos.presentation.dependencyinjection
 
 import android.content.Context
+import com.enterprise.appphotos.data.localdatasource.database.PhotoDatabase
 import com.enterprise.appphotos.data.remotedatasource.retrofit.interfaces.TypicodeApi
 import com.enterprise.appphotos.data.remotedatasource.retrofit.typicode.RetrofitTypicode
 import dagger.Module
@@ -16,9 +17,16 @@ import javax.inject.Singleton
 class AppModule {
 
 
+    @Singleton
+    @Provides
+    fun providePhotoDatabase(@ApplicationContext context: Context): PhotoDatabase {
+        return PhotoDatabase.getDatabase(context)
+    }
+
+
     @Provides
     @Singleton
-    fun provideNytimesApi(@ApplicationContext context: Context): TypicodeApi {
+    fun provideTypicodeApi(@ApplicationContext context: Context): TypicodeApi {
         return RetrofitTypicode.getRetrofitTypicodeApi(context)
     }
 
