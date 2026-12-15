@@ -70,6 +70,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
 
+    //HiltViewModel
+    implementation(libs.androidx.hilt.navigation.compose)
+
+    //Compose Constraint Layout
+    implementation(libs.androidx.constraintlayout.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

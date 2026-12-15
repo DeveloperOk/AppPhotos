@@ -1,6 +1,17 @@
 <resources>
+
     <string name="app_name">AppPhotos</string>
 
     <string name="splash_screen_message">Find Photo?</string>
+
+    <string name="main_screen_download_photos_button">DOWNLOAD PHOTOS</string>
+    <string name="main_screen_list_photos_button">LIST PHOTOS</string>
+
+    <string name="no_internet_connection_popup_icon_content_description">Popup Icon</string>
+    <string name="no_internet_connection_popup_title">Information</string>
+    <string name="no_internet_connection_popup_message">No Internet Connection</string>
+    <string name="no_internet_connection_neutral_button_text">OK</string>
+
+    <string name="top_app_bar_title">AppPhotos</string>
 
 </resources>
