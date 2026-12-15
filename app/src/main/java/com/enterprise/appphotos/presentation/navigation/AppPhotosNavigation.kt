@@ -6,6 +6,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.enterprise.appphotos.presentation.view.screen.main.MainScreen
 import com.enterprise.appphotos.presentation.view.screen.splash.SplashScreen
 
 
@@ -32,7 +33,18 @@ fun AppPhotosNavigation(){
         entryProvider = entryProvider {
 
             entry<AppPhotosNavigationScreens.SplashScreenRoute> {
-                SplashScreen()
+                SplashScreen(navigateToMainScreen = {
+
+                    backStack.add(AppPhotosNavigationScreens.MainScreenRoute)
+
+                    //Remove Splash Screen from Navigation
+                    backStack.removeAt(0)
+
+                })
+            }
+
+            entry<AppPhotosNavigationScreens.MainScreenRoute> {
+                MainScreen()
             }
 
         }

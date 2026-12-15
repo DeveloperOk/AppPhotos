@@ -11,4 +11,7 @@ sealed interface AppPhotosNavigationScreens: NavKey {
     @Serializable
     object SplashScreenRoute : AppPhotosNavigationScreens
 
+    @Serializable
+    object MainScreenRoute : AppPhotosNavigationScreens
+
 }
