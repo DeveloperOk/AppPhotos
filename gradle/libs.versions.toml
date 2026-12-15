@@ -22,6 +22,9 @@ hilt-navigation-compose = "1.3.0"
 # Compose Constraint Layout
 constraintlayout-compose = "1.1.1"
 
+# Retrofit
+retrofit = "3.0.0"
+
 #plugins
 ksp = "2.3.6"
 hilt = "2.61"
@@ -61,6 +64,11 @@ androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-com
 
 #Compose Constraint Layout
 androidx-constraintlayout-compose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayout-compose" }
+
+#Retrofit
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+#Gson
+retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 
 
 [plugins]

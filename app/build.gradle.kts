@@ -76,6 +76,11 @@ dependencies {
     //Compose Constraint Layout
     implementation(libs.androidx.constraintlayout.compose)
 
+    //Retrofit
+    implementation(libs.retrofit)
+    //Gson
+    implementation(libs.retrofit.converter.gson)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
