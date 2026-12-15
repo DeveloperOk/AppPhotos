@@ -16,4 +16,11 @@
 
     <string name="no_internet_connection_exception_message">No Internet Connection</string>
 
+    <string name="retrofit_error_message">Error!</string>
+    <string name="main_screen_no_photos_message">There is no photo!</string>
+    <string name="main_activity_photos_downloaded_message">Photos Downloaded!</string>
+
+    <string name="main_screen_percent_sign">%</string>
+
+
 </resources>
