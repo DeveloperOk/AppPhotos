@@ -85,6 +85,11 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
 
+    //Coil Image library
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

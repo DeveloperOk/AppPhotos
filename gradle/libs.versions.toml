@@ -28,6 +28,9 @@ retrofit = "3.0.0"
 # Room components
 room = "2.8.4"
 
+# Coil Image library
+coil = "3.3.0"
+
 #plugins
 ksp = "2.3.6"
 hilt = "2.61"
@@ -76,6 +79,10 @@ retrofit-converter-gson = { module = "com.squareup.retrofit2:converter-gson", ve
 #Room components
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+
+#Coil Image library
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 
 
 [plugins]

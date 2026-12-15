@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.enterprise.appphotos.data.localdatasource.database.entity.AppPhotoItem
 import com.enterprise.appphotos.data.localdatasource.database.entity.FavoritePhotoLabel
+import com.enterprise.appphotos.data.repository.FileRepository
 import com.enterprise.appphotos.data.repository.PhotoRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -14,7 +15,8 @@ import javax.inject.Inject
 
 
 @HiltViewModel
-class MainScreenViewModel @Inject constructor(private val photoRepository: PhotoRepository)
+class MainScreenViewModel @Inject constructor(private val photoRepository: PhotoRepository,
+                                                private val fileRepository: FileRepository)
     : ViewModel() {
 
     val startIndexOfPhotos = 0
@@ -43,17 +45,26 @@ class MainScreenViewModel @Inject constructor(private val photoRepository: Photo
                     if (appPhotos != null) {
                         for(appPhoto in appPhotos){
 
+                            val bitmap = fileRepository.getBitmapFromUrl(appPhoto.url)
+
+                            val imageFile = bitmap?.let {
+                                fileRepository.saveBitmapToInternalFolder(it, "images", "image_"+appPhoto.id+".png")
+                            }
+
                             val appPhotoItem = AppPhotoItem(id = appPhoto.id,
                                 albumId = appPhoto.albumId, title = appPhoto.title,
                                 url = appPhoto.url, thumbnailUrl = appPhoto.thumbnailUrl,
-                                imageLocalPath = "test"
+                                imageLocalPath = imageFile?.absolutePath
                                 )
+
 
                             photoRepository.addAppPhotoItem(appPhotoItem = appPhotoItem)
 
                             val favoritePhotoLabel = FavoritePhotoLabel(id = appPhoto.id, favorite = true )
 
                             photoRepository.addFavoritePhotoLabel(favoritePhotoLabel = favoritePhotoLabel)
+
+
 
                         }
                     }
