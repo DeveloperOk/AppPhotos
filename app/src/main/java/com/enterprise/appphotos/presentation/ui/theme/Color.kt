@@ -1,4 +1,4 @@
-package com.enterprise.appphotos.ui.theme
+package com.enterprise.appphotos.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

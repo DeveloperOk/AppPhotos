@@ -8,6 +8,9 @@ plugins {
     // Hilt
     alias(libs.plugins.hilt.android)
 
+    // Serialization for Navigation3
+    alias(libs.plugins.kotlin.serialization)
+
 }
 
 android {
@@ -57,6 +60,16 @@ dependencies {
     //Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+
+    //Navigation3
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    // JSON serialization library, works with the Kotlin serialization plugin
+    implementation(libs.kotlinx.serialization.json)
+    //Navigation3 ViewModel
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

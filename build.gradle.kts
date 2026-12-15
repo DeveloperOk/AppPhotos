@@ -9,4 +9,7 @@ plugins {
     // Hilt
     alias(libs.plugins.hilt.android) apply false
 
+    // Serialization for Navigation3
+    alias(libs.plugins.kotlin.serialization) apply false
+
 }
