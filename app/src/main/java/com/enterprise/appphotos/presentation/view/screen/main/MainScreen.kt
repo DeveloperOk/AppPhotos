@@ -48,7 +48,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
 @Composable
-fun MainScreen(mainScreenViewModel: MainScreenViewModel = hiltViewModel<MainScreenViewModel>()) {
+fun MainScreen(navigateToPhotoDetailScreen: ()->Unit,
+    mainScreenViewModel: MainScreenViewModel = hiltViewModel<MainScreenViewModel>()) {
 
     val context = LocalContext.current
 
@@ -117,7 +118,11 @@ fun MainScreen(mainScreenViewModel: MainScreenViewModel = hiltViewModel<MainScre
            }
 
            Button(
-               onClick = {  },
+               onClick = {
+
+                   navigateToPhotoDetailScreen()
+
+               },
                colors = ButtonDefaults.buttonColors(containerColor = AppPrimaryColor)
            ) {
                Text(text = stringResource(R.string.main_screen_list_photos_button))

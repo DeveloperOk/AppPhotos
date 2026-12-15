@@ -23,4 +23,7 @@
     <string name="main_screen_percent_sign">%</string>
 
 
+    <string name="no_data_to_display">No data to display!</string>
+
+
 </resources>

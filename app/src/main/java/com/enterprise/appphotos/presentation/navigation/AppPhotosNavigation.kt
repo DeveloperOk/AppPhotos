@@ -6,6 +6,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.enterprise.appphotos.presentation.view.screen.list.PhotoListScreen
 import com.enterprise.appphotos.presentation.view.screen.main.MainScreen
 import com.enterprise.appphotos.presentation.view.screen.splash.SplashScreen
 
@@ -44,8 +45,17 @@ fun AppPhotosNavigation(){
             }
 
             entry<AppPhotosNavigationScreens.MainScreenRoute> {
-                MainScreen()
+                MainScreen(navigateToPhotoDetailScreen = {
+                    backStack.add(AppPhotosNavigationScreens.PhotoListScreenRoute)
+                })
             }
+
+            entry<AppPhotosNavigationScreens.PhotoListScreenRoute> {
+                PhotoListScreen(navigateToPhotoDetailScreen = { appPhotoItem ->
+
+                })
+            }
+
 
         }
 
