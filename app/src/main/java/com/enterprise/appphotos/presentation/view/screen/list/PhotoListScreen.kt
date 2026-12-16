@@ -68,7 +68,7 @@ fun PhotoListScreen(navigateToPhotoDetailScreen: (AppPhotoItem) -> Unit,
 
         item {
 
-            LazyColumn(modifier = Modifier.padding(2.dp).fillParentMaxSize().systemBarsPadding(),
+            LazyColumn(modifier = Modifier.fillParentMaxSize().systemBarsPadding(),
                 horizontalAlignment= Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
                 contentPadding = PaddingValues(2.dp)
